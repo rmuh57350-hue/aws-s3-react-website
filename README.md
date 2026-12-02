@@ -1,16 +1,93 @@
-# React + Vite
+# React Website Deployment on AWS S3
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+This project demonstrates deploying a React application built with Vite using Amazon S3 Static Website Hosting.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The application is built locally, and the production build files are uploaded to an S3 bucket to make the website publicly accessible.
 
-## React Compiler
+## Live Website
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[View Live Website](http://react-s3-rashid-2026.s3-website.ap-south-1.amazonaws.com/)
 
-## Expanding the ESLint configuration
+## Architecture
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+Developer
+   |
+   v
+React + Vite Application
+   |
+   v
+npm run build
+   |
+   v
+Production Build (dist/)
+   |
+   v
+Amazon S3 Bucket
+   |
+   v
+S3 Static Website Hosting
+   |
+   v
+Public Website
+```
+
+## AWS Services Used
+
+- Amazon S3
+- S3 Static Website Hosting
+- S3 Bucket Policy
+- Public Access Configuration
+
+## Technologies Used
+
+- React
+- Vite
+- JavaScript
+- HTML
+- CSS
+- Git
+- GitHub
+- AWS S3
+
+## Deployment Steps
+
+1. Created a React application using Vite.
+2. Installed project dependencies using `npm install`.
+3. Generated production files using `npm run build`.
+4. Created an S3 bucket in the Mumbai region (`ap-south-1`).
+5. Enabled static website hosting.
+6. Configured the bucket policy to allow public read access.
+7. Uploaded the contents of the `dist/` directory to the S3 bucket.
+8. Tested the deployed website using the S3 website endpoint.
+
+## Deployment Issue and Solution
+
+Initially, the website displayed a blank page because the `assets/` directory was not uploaded correctly.
+
+The JavaScript, CSS, and image files returned `404 Not Found` errors.
+
+**Solution:** Uploaded the complete `dist/` directory contents, including the `assets/` folder, while maintaining the correct directory structure.
+
+## What I Learned
+
+- Building a React application for production.
+- Understanding the Vite build process.
+- Deploying static websites using Amazon S3.
+- Configuring S3 static website hosting.
+- Managing public access through bucket policies.
+- Troubleshooting missing JavaScript, CSS, and image assets.
+- Using Git and GitHub for version control.
+
+## Future Improvements
+
+- Configure Amazon CloudFront for HTTPS delivery.
+- Use Origin Access Control (OAC) with a private S3 bucket.
+- Automate deployment using GitHub Actions CI/CD.
+
+---
+
+**Status:** Successfully deployed on Amazon S3.
+
